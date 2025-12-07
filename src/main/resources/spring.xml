@@ -5,9 +5,43 @@
        https://www.springframework.org/schema/beans/spring-beans.xsd">
 
     <beans>
-        <bean id="t" class="beans.Test" >
+        <!--<bean id="t" class="beans.Test" >
             <property name="gender" value="Mr"/>
+        </bean>-->
+
+        <!--<bean id = "t" class="beans.Test">
+            <constructor-arg value="Mr"/> &lt;!&ndash; Remember It is not ref , It is value &ndash;&gt;
+            <constructor-arg value="Dr"/> &lt;!&ndash; Passing mulitple values by overloading&ndash;&gt;
+        </bean>-->
+
+        <!-- Another way of writing-->
+        <!--<bean id="t" class="beans.Test">
+            <constructor-arg>
+                <value>Mr</value>
+            </constructor-arg>
+
+            <constructor-arg>
+                <value>Dr</value>
+            </constructor-arg>
+        </bean>-->
+
+        <!--passing different types for constructor-->
+
+        <!--<bean id = "t" class="beans.Test">
+            <constructor-arg value="Mr"/> &lt;!&ndash; Remember It is not ref , It is value &ndash;&gt;
+            <constructor-arg value="Dr"/>
+            <constructor-arg value="123" type="int"/>
+        </bean>-->
+
+    <!--modifying the values based on index in case if we dont want to follow the order( only possible with constructor DI)-->
+        <bean id = "t" class="beans.Test">
+            <constructor-arg value="Dr" index="1"/>
+            <constructor-arg value="Mr" index="0"/>
+            <constructor-arg value="123" type="int" index="2"/>
         </bean>
+
+
+
 
     </beans>
 </beans>
